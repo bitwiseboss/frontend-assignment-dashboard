@@ -1,0 +1,30 @@
+{
+  "_comment": "Supplementary blocker metadata kept separate from data/work-items.json so the original 50 jobs remain completely unmodified. Items marked 'client_review' derive their waiting-on-client status directly from work-items.json. These notes cover only the 4 items with status === 'blocked' and are clearly tagged as supplementary.",
+  "source": "supplementary_demo_note",
+  "notesById": {
+    "WRD-128": {
+      "kind": "client",
+      "waitingOn": "Bloom Skincare",
+      "reason": "Waiting on final shoot location approval and brand props checklist from Bloom Men team.",
+      "blockedSince": "2026-11-15"
+    },
+    "WRD-113": {
+      "kind": "internal",
+      "waitingOn": "Account sign-off (AK)",
+      "reason": "Key product talking points for the 30s EV film are not locked yet; copy draft is paused pending brief confirmation.",
+      "blockedSince": "2026-11-18"
+    },
+    "WRD-120": {
+      "kind": "external",
+      "waitingOn": "Venue vendor",
+      "reason": "Awaiting showroom permit and insurance confirmation before locking the props list.",
+      "blockedSince": "2026-11-17"
+    },
+    "WRD-121": {
+      "kind": "internal",
+      "waitingOn": "Colour grade approval (PS)",
+      "reason": "Final export formats cannot be rendered until the Bloom Men hero colour grade is approved.",
+      "blockedSince": "2026-11-19"
+    }
+  }
+}

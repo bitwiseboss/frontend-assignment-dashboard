@@ -1105,6 +1105,11 @@ h1 {
   color: var(--ink);
 }
 
+.detail-grid dd.is-overdue {
+  color: var(--danger);
+  font-weight: 600;
+}
+
 .owner-list {
   display: flex;
   flex-direction: column;
@@ -1168,6 +1173,7 @@ h1 {
     top: 0;
     left: 0;
     bottom: 0;
+    max-width: 85vw;
     z-index: 50;
     transform: translateX(-100%);
     transition: transform 200ms ease;

@@ -12,28 +12,61 @@
 <body>
   <aside class="sidebar">
     <div class="brand">Workspace</div>
-    <nav>
+    <nav aria-label="Workspace navigation">
       <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
-      <a class="nav-link" href="#">Shoots</a>
-      <a class="nav-link" href="#">Post</a>
-      <a class="nav-link" href="#">Deliveries</a>
+      <a class="nav-link is-active" href="#" data-nav-view="all">All work</a>
+      <a class="nav-link" href="#" data-nav-view="late">Late work</a>
+      <a class="nav-link" href="#" data-nav-view="blocked">Blocked</a>
+      <a class="nav-link" href="#" data-nav-view="client_review">Client review</a>
 
       <p class="nav-label">Clients</p>
       <div id="client-links"></div>
 
-      <p class="nav-label">Internal</p>
-      <a class="nav-link" href="#">Admin</a>
-      <a class="nav-link" href="#">Hiring</a>
+      <p class="nav-label">Data state</p>
+      <div class="mode-switcher" role="group" aria-label="Dataset mode">
+        <button type="button" class="mode-btn is-active" data-mode="normal">Normal (50)</button>
+        <button type="button" class="mode-btn" data-mode="empty">Empty (0)</button>
+        <button type="button" class="mode-btn" data-mode="overloaded">Overloaded (250)</button>
+      </div>
     </nav>
   </aside>
 
   <main class="main">
     <header class="page-head">
-      <p class="eyebrow">Production</p>
+      <p class="eyebrow">Production · Data loaded</p>
       <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
+      <p class="subtitle" id="subtitle">Loading work items…</p>
     </header>
+
+    <section id="summary-bar" class="stage1-summary" aria-live="polite"></section>
+
+    <section class="stage1-controls" aria-label="Filters and search">
+      <input
+        id="filter-search"
+        type="search"
+        placeholder="Search ID, title, client, owner, or blocker…"
+        aria-label="Search work items"
+      >
+      <select id="filter-status" aria-label="Filter by status">
+        <option value="all">All statuses</option>
+        <option value="blocked">Blocked</option>
+        <option value="client_review">Client review</option>
+        <option value="in_progress">In progress</option>
+        <option value="todo">To do</option>
+        <option value="done">Done</option>
+      </select>
+      <select id="filter-priority" aria-label="Filter by priority">
+        <option value="all">All priorities</option>
+        <option value="urgent">Urgent</option>
+        <option value="high">High</option>
+        <option value="normal">Normal</option>
+        <option value="low">Low</option>
+      </select>
+      <select id="filter-owner" aria-label="Filter by owner">
+        <option value="all">All owners</option>
+      </select>
+      <button type="button" id="clear-filters" class="clear-btn">Clear filters</button>
+    </section>
 
     <table class="work-table">
       <thead>
@@ -51,6 +84,8 @@
       </thead>
       <tbody id="rows"></tbody>
     </table>
+
+    <div id="empty-state" class="empty-state" hidden></div>
   </main>
 
   <script type="module" src="app.js"></script>

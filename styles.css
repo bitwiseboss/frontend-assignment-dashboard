@@ -161,3 +161,81 @@ h1 {
   text-align: right;
 }
 .due.is-overdue { color: var(--overdue); }
+
+/* Stage 1 functional controls (will be visually refined in Stage 2) */
+.mode-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mode-btn {
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-soft);
+  font: 12px var(--sans);
+  cursor: pointer;
+}
+.mode-btn.is-active {
+  background: var(--ink);
+  color: var(--page);
+  border-color: var(--ink);
+}
+.stage1-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: var(--sidebar);
+  border: 1px solid var(--rule);
+  font-size: 12.5px;
+}
+.stage1-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.stage1-controls input,
+.stage1-controls select,
+.clear-btn {
+  padding: 7px 10px;
+  border: 1px solid var(--rule);
+  background: #fffdf7;
+  color: var(--ink);
+  font: 12.5px var(--sans);
+}
+.stage1-controls input {
+  flex: 1 1 240px;
+}
+.clear-btn {
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+.clear-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.blocker-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--overdue);
+}
+.blocker-note.is-client {
+  color: var(--accent);
+}
+.synthetic-tag {
+  font: 9.5px var(--mono);
+  color: var(--muted);
+  margin-left: 4px;
+}
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  border: 1px dashed var(--rule);
+  color: var(--ink-soft);
+  margin-top: 16px;
+}

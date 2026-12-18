@@ -6,87 +6,183 @@
   <title>All work · Workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply saved or system theme before first paint to prevent light/dark flash.
+    (function () {
+      try {
+        var saved = localStorage.getItem("workspace-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">Workspace</div>
-    <nav aria-label="Workspace navigation">
-      <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#" data-nav-view="all">All work</a>
-      <a class="nav-link" href="#" data-nav-view="late">Late work</a>
-      <a class="nav-link" href="#" data-nav-view="blocked">Blocked</a>
-      <a class="nav-link" href="#" data-nav-view="client_review">Client review</a>
+  <div class="mobile-backdrop" id="mobile-backdrop" hidden></div>
 
-      <p class="nav-label">Clients</p>
-      <div id="client-links"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+    <div class="sidebar-head">
+      <div class="brand">Workspace</div>
+      <button type="button" class="icon-btn mobile-only" id="close-sidebar" aria-label="Close navigation menu">✕</button>
+    </div>
 
-      <p class="nav-label">Data state</p>
-      <div class="mode-switcher" role="group" aria-label="Dataset mode">
-        <button type="button" class="mode-btn is-active" data-mode="normal">Normal (50)</button>
-        <button type="button" class="mode-btn" data-mode="empty">Empty (0)</button>
-        <button type="button" class="mode-btn" data-mode="overloaded">Overloaded (250)</button>
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <p class="nav-label">Production</p>
+        <a class="nav-link is-active" href="#" data-nav-view="all">
+          <span>All work</span>
+          <span class="nav-count" id="nav-count-all">0</span>
+        </a>
+        <a class="nav-link" href="#" data-nav-view="late">
+          <span>Late work</span>
+          <span class="nav-count is-danger" id="nav-count-late">0</span>
+        </a>
+        <a class="nav-link" href="#" data-nav-view="blocked">
+          <span>Blocked</span>
+          <span class="nav-count is-danger" id="nav-count-blocked">0</span>
+        </a>
+        <a class="nav-link" href="#" data-nav-view="client_review">
+          <span>Client review</span>
+          <span class="nav-count is-warn" id="nav-count-client">0</span>
+        </a>
+        <a class="nav-link" href="#" data-nav-view="due_today">
+          <span>Due today</span>
+          <span class="nav-count" id="nav-count-today">0</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <p class="nav-label">Clients</p>
+        <div id="client-links"></div>
+      </div>
+
+      <div class="nav-group sidebar-footer">
+        <p class="nav-label">Dataset state</p>
+        <div class="mode-switcher" role="group" aria-label="Dataset state switcher">
+          <button type="button" class="mode-btn is-active" data-mode="normal" aria-pressed="true">
+            <span>Normal</span>
+            <span class="mode-count">50</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="empty" aria-pressed="false">
+            <span>Empty</span>
+            <span class="mode-count">0</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="overloaded" aria-pressed="false">
+            <span>Overloaded</span>
+            <span class="mode-count">250</span>
+          </button>
+        </div>
+
+        <p class="nav-label">Appearance</p>
+        <button type="button" class="theme-btn" id="theme-toggle-sidebar" aria-label="Toggle color theme">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span class="theme-label">Dark mode</span>
+        </button>
       </div>
     </nav>
   </aside>
 
-  <main class="main">
+  <main class="main" id="main-content">
+    <div class="mobile-topbar">
+      <button type="button" class="icon-btn" id="open-sidebar" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      <span class="mobile-brand">Workspace</span>
+      <button type="button" class="icon-btn" id="theme-toggle-mobile" aria-label="Toggle color theme">◐</button>
+    </div>
+
     <header class="page-head">
-      <p class="eyebrow">Production · Data loaded</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle">Loading work items…</p>
+      <div class="page-head-left">
+        <p class="eyebrow">Production · 10 am Triage</p>
+        <h1>All work</h1>
+        <p class="subtitle" id="subtitle">Loading work items…</p>
+      </div>
+      <div class="page-head-actions">
+        <div class="inline-mode-pill" role="group" aria-label="Quick dataset state switcher">
+          <button type="button" class="pill-btn is-active" data-mode="normal" aria-pressed="true">50 jobs</button>
+          <button type="button" class="pill-btn" data-mode="empty" aria-pressed="false">Empty</button>
+          <button type="button" class="pill-btn" data-mode="overloaded" aria-pressed="false">250 jobs</button>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle-desktop" aria-label="Toggle light or dark theme">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span class="theme-label">Dark mode</span>
+        </button>
+      </div>
     </header>
 
-    <section id="summary-bar" class="stage1-summary" aria-live="polite"></section>
+    <div id="overload-banner" class="overload-banner" hidden role="status">
+      <strong>Overloaded mode (5× normal):</strong> Showing 50 original jobs plus 200 deterministic synthetic copies marked <code>[5x]</code>. Sections show the top items first so the page stays fast.
+    </div>
 
-    <section class="stage1-controls" aria-label="Filters and search">
-      <input
-        id="filter-search"
-        type="search"
-        placeholder="Search ID, title, client, owner, or blocker…"
-        aria-label="Search work items"
-      >
-      <select id="filter-status" aria-label="Filter by status">
-        <option value="all">All statuses</option>
-        <option value="blocked">Blocked</option>
-        <option value="client_review">Client review</option>
-        <option value="in_progress">In progress</option>
-        <option value="todo">To do</option>
-        <option value="done">Done</option>
-      </select>
-      <select id="filter-priority" aria-label="Filter by priority">
-        <option value="all">All priorities</option>
-        <option value="urgent">Urgent</option>
-        <option value="high">High</option>
-        <option value="normal">Normal</option>
-        <option value="low">Low</option>
-      </select>
-      <select id="filter-owner" aria-label="Filter by owner">
-        <option value="all">All owners</option>
-      </select>
-      <button type="button" id="clear-filters" class="clear-btn">Clear filters</button>
+    <!-- Q3: Which job needs my attention first? -->
+    <section id="spotlight-section" class="spotlight" aria-label="Highest priority job"></section>
+
+    <!-- Q1: What's late or blocked right now? (clickable KPI filters) -->
+    <section id="kpi-strip" class="kpi-strip" aria-label="Summary metrics"></section>
+
+    <!-- Search & filters -->
+    <section class="filter-bar" aria-label="Filter work items">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          id="filter-search"
+          type="search"
+          placeholder="Search title, ID, client, owner, or blocker…"
+          aria-label="Search work items"
+        >
+      </div>
+      <div class="filter-selects">
+        <select id="filter-status" aria-label="Filter by status">
+          <option value="all">All statuses</option>
+          <option value="blocked">Blocked</option>
+          <option value="client_review">Client review</option>
+          <option value="in_progress">In progress</option>
+          <option value="todo">To do</option>
+          <option value="done">Done</option>
+        </select>
+        <select id="filter-priority" aria-label="Filter by priority">
+          <option value="all">All priorities</option>
+          <option value="urgent">Urgent</option>
+          <option value="high">High</option>
+          <option value="normal">Normal</option>
+          <option value="low">Low</option>
+        </select>
+        <select id="filter-owner" aria-label="Filter by owner">
+          <option value="all">All owners</option>
+        </select>
+        <button type="button" id="clear-filters" class="clear-btn" disabled>Clear</button>
+      </div>
     </section>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <div class="results-meta" id="results-meta" aria-live="polite"></div>
 
-    <div id="empty-state" class="empty-state" hidden></div>
+    <!-- Grouped work sections -->
+    <section id="groups-container" class="groups-container" aria-label="Work items grouped by urgency"></section>
+
+    <!-- Empty / zero-match state -->
+    <section id="empty-state" class="empty-state" hidden></section>
   </main>
+
+  <!-- Slide-over Detail Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="detail-drawer"
+    id="detail-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <div class="drawer-header-meta">
+        <span class="drawer-id" id="drawer-id"></span>
+        <span id="drawer-origin-badge" class="origin-badge" hidden></span>
+      </div>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="Close job details">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
 
   <script type="module" src="app.js"></script>
 </body>

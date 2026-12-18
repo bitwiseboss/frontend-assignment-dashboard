@@ -430,7 +430,8 @@ function render() {
     : state.mode === "empty"
       ? "0 jobs in workspace"
       : `${allItems.length} jobs (5× stress test)`;
-  document.getElementById("subtitle").textContent = `${modeLabel} · Today is ${formatDue(state.rawData.today)}, 2026`;
+  const todayYear = state.rawData.today.split("-")[0];
+  document.getElementById("subtitle").textContent = `${modeLabel} · Today is ${formatDue(state.rawData.today)}, ${todayYear} (sample data date)`;
   document.getElementById("overload-banner").hidden = state.mode !== "overloaded";
 
   // Sidebar live counts

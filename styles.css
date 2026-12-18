@@ -783,14 +783,17 @@ h1 {
 
 .blocker-pill {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
+  gap: 4px 5px;
+  max-width: 100%;
   font-size: 11px;
   font-weight: 500;
   padding: 2px 7px;
   border-radius: 999px;
   background: var(--danger-bg);
   color: var(--danger);
+  line-height: 1.3;
 }
 
 .blocker-pill.is-client {
@@ -1190,9 +1193,35 @@ h1 {
     gap: 12px;
   }
 
+  .icon-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .nav-link,
+  .mode-btn,
+  .theme-btn,
+  .clear-btn,
+  .show-more-btn,
+  .pill-btn,
+  .filter-selects select,
+  .search-wrap input {
+    min-height: 40px;
+  }
+
   .page-head-actions {
     width: 100%;
-    justify-content: space-between;
+    justify-content: stretch;
+  }
+
+  .inline-mode-pill {
+    width: 100%;
+  }
+
+  .pill-btn {
+    flex: 1;
+    text-align: center;
+    padding: 8px 6px;
   }
 
   .theme-toggle {
@@ -1212,9 +1241,15 @@ h1 {
   }
 
   .work-row {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px 12px;
     align-items: start;
+  }
+
+  .row-primary,
+  .row-client,
+  .row-owners {
+    min-width: 0;
   }
 
   .row-primary {
@@ -1244,11 +1279,51 @@ h1 {
 
 @media (max-width: 520px) {
   .main {
-    padding: 16px 16px 48px;
+    padding: 14px 12px 48px;
   }
 
   h1 {
     font-size: 32px;
+  }
+
+  .spotlight-card {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .spotlight-title {
+    font-size: 19px;
+  }
+
+  .spotlight-cta {
+    min-height: 44px;
+  }
+
+  .kpi-strip {
+    gap: 8px;
+  }
+
+  .kpi-card {
+    padding: 12px;
+  }
+
+  .kpi-value {
+    font-size: 26px;
+  }
+
+  .group-header {
+    padding: 12px;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .group-desc {
+    width: 100%;
+    padding-left: 24px;
+  }
+
+  .work-row {
+    padding: 12px;
   }
 
   .filter-selects {
@@ -1257,10 +1332,50 @@ h1 {
 
   .filter-selects select {
     flex: 1 1 calc(50% - 4px);
+    min-width: 0;
   }
 
   .clear-btn {
     width: 100%;
+  }
+
+  .detail-drawer {
+    width: 100vw;
+    border-left: 0;
+  }
+
+  .drawer-header {
+    padding: 12px 16px;
+  }
+
+  .drawer-body {
+    padding: 18px 16px 28px;
+    gap: 14px;
+  }
+
+  .drawer-title {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 360px) {
+  .kpi-label {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .filter-selects select {
+    flex: 1 1 100%;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pill-btn {
+    font-size: 11.5px;
+    padding: 7px 4px;
   }
 }
 

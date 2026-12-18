@@ -4,6 +4,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
   /* Light theme (warm parchment paper) */
   --page: #f5f2e9;
   --surface: #fbf9f3;
@@ -45,6 +46,7 @@
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --page: #181613;
   --surface: #211e1a;
   --surface-raised: #292520;
@@ -53,20 +55,20 @@
   --rule-strong: #464037;
 
   --ink: #efeae0;
-  --ink-soft: #c4bdb0;
-  --muted: #989082;
-  --faint: #706a5e;
+  --ink-soft: #c9c2b5;
+  --muted: #a1998b;
+  --faint: #7c7568;
 
-  --accent: #df964b;
-  --accent-bg: rgba(223, 150, 75, 0.14);
-  --danger: #ef6f62;
-  --danger-bg: rgba(239, 111, 98, 0.14);
-  --danger-border: rgba(239, 111, 98, 0.35);
-  --todo: #a19b8e;
-  --done: #8ab372;
-  --done-bg: rgba(138, 179, 114, 0.14);
-  --info: #7ab0d8;
-  --info-bg: rgba(122, 176, 216, 0.14);
+  --accent: #eea964;
+  --accent-bg: rgba(238, 169, 100, 0.14);
+  --danger: #f68d82;
+  --danger-bg: rgba(246, 141, 130, 0.14);
+  --danger-border: rgba(246, 141, 130, 0.35);
+  --todo: #aba496;
+  --done: #92bd79;
+  --done-bg: rgba(146, 189, 121, 0.14);
+  --info: #85bae2;
+  --info-bg: rgba(133, 186, 226, 0.14);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
   --shadow-md: 0 12px 36px rgba(0, 0, 0, 0.5);
@@ -103,6 +105,7 @@ button, input, select {
 }
 
 .mobile-only,
+.icon-btn.mobile-only,
 .mobile-topbar {
   display: none;
 }
@@ -122,6 +125,7 @@ button, input, select {
   top: 0;
   height: 100vh;
   overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .sidebar-head {
@@ -803,7 +807,7 @@ h1 {
 
 .blocker-source {
   font-size: 10px;
-  opacity: 0.78;
+  font-weight: 500;
 }
 
 .priority-dot {
@@ -819,7 +823,7 @@ h1 {
 .priority-dot.urgent { color: var(--danger); }
 .priority-dot.high { color: var(--accent); }
 .priority-dot.normal { color: var(--muted); }
-.priority-dot.low { color: var(--faint); }
+.priority-dot.low { color: var(--muted); opacity: 1; }
 
 .synthetic-tag {
   font: 9.5px var(--mono);
@@ -902,7 +906,6 @@ h1 {
   display: block;
   font-size: 10.5px;
   font-weight: 500;
-  opacity: 0.88;
 }
 
 .show-more-wrap {
@@ -1154,7 +1157,8 @@ h1 {
     flex-direction: column;
   }
 
-  .mobile-only {
+  .mobile-only,
+  .icon-btn.mobile-only {
     display: inline-flex;
   }
 

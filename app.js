@@ -110,6 +110,10 @@ function applyTheme(theme) {
   document.querySelectorAll(".theme-label").forEach((el) => {
     el.textContent = nextLabel;
   });
+  const mobileToggle = document.getElementById("theme-toggle-mobile");
+  if (mobileToggle) {
+    mobileToggle.setAttribute("aria-label", `Switch to ${nextLabel.toLowerCase()}`);
+  }
 }
 
 function toggleTheme() {
